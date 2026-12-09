@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Приглашение в SPOT</title>
+  <meta name="description" content="SPOT — приложение для пары: Пятна, касания, письма и вопрос дня.">
+  <link rel="icon" href="../assets/icon.png">
+  <style>
+@font-face { font-family: "Nunito"; src: url("../assets/fonts/Nunito-Variable.ttf") format("truetype"); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: "Unbounded"; src: url("../assets/fonts/Unbounded-Variable.ttf") format("truetype"); font-weight: 200 900; font-display: swap; }
+:root { --bg: #F7F4F0; --card: #FFFFFF; --tone: #F3E0E8; --ink: #2A2233; --muted: #6D6280; --line: #D8CDEE; --accent: #C4245C; --button: #EEA4BC; --on-button: #2A2233; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #15171F; --card: #292C39; --tone: #44303B; --ink: #F5F2F8; --muted: #ABA8BA; --line: #3C3E4B; --accent: #FF6F9F; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 "Nunito", system-ui, sans-serif; }
+main { max-width: 440px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; }
+.brand { font: 500 18px "Unbounded", system-ui, sans-serif; }
+.surface { border-radius: 26px; padding: 20px; display: flex; flex-direction: column; }
+.hero { margin-top: 24px; background: var(--card); align-items: center; }
+.hero img { width: 128px; height: 128px; border-radius: 28px; }
+h1 { margin: 24px 0 0; font: 500 24px/1.35 "Unbounded", system-ui, sans-serif; }
+.lead { margin: 10px 0 0; font-size: 15px; line-height: 1.45; }
+.code { margin-top: 20px; background: var(--tone); text-align: center; }
+.code .label { font-size: 16px; }
+.code .value { margin-top: 8px; font: 700 32px "Unbounded", system-ui, sans-serif; letter-spacing: .02em; }
+.note { margin-top: 8px; font-size: 13px; line-height: 1.35; color: var(--muted); }
+.button { margin-top: 16px; min-height: 49px; border: 0; border-radius: 17px; background: var(--button); color: var(--on-button); font: 800 14px "Nunito", system-ui, sans-serif; text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 0 18px; cursor: pointer; }
+.outline { margin-top: 8px; min-height: 48px; border: 1px solid color-mix(in srgb, var(--line) 60%, transparent); border-radius: 18px; background: none; color: var(--ink); font: 800 14px "Nunito", system-ui, sans-serif; text-decoration: none; display: flex; align-items: center; justify-content: center; padding: 0 18px; cursor: pointer; }
+.button:focus-visible, .outline:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.soon { margin-top: 16px; font-size: 13px; color: var(--muted); }
+h2 { margin: 24px 0 0; font-size: 17px; line-height: 1.3; font-weight: 800; }
+ol { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; counter-reset: step; }
+li { display: flex; gap: 12px; align-items: center; counter-increment: step; }
+li::before { content: counter(step); width: 28px; height: 28px; flex: none; border-radius: 14px; background: rgba(196,36,92,.12); color: var(--accent); font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.foot { margin: 24px 0 0; font-size: 12px; color: var(--muted); }
+[hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="brand">SPOT</span>
+    <div class="surface hero"><img src="../assets/icon.png" alt="" width="128" height="128"></div>
+    <h1 data-text="title">Вас пригласили в SPOT</h1>
+    <p class="lead" data-text="lead">Приложение для двоих. Ваши Пятна живут на экранах друг у друга, а ещё касания, письма и вопрос дня.</p>
+
+    <section class="surface code" aria-labelledby="code-label">
+      <span class="label" id="code-label" data-text="codeLabel">Код приглашения</span>
+      <span class="value" id="code">—</span>
+      <span class="note" id="note" data-text="note" aria-live="polite">Нажмите кнопку: код скопируется, и SPOT сам предложит соединиться</span>
+      <a class="button" id="rustore" href="" data-text="rustore">Скачать в RuStore</a>
+      <a class="outline" id="play" href="" data-text="play">Скачать в Google Play</a>
+      <span class="soon" id="soon" data-text="soon" hidden>SPOT скоро появится в RuStore и Google Play</span>
+      <button class="outline" id="copy" type="button" data-text="copy">Уже есть SPOT? Скопировать код</button>
+    </section>
+
+    <h2 data-text="how">Как это работает</h2>
+    <ol>
+      <li data-text="step1">Установите SPOT</li>
+      <li data-text="step2">Войдите по почте</li>
+      <li data-text="step3">Нажмите «Соединиться»</li>
+    </ol>
+    <p class="foot" data-text="foot">Без рекламы. Расстояние и статистика включаются только по вашему желанию.</p>
+  </main>
+  <script>
+(function () {
+  var en = {
+    title: "You've been invited to SPOT",
+    lead: 'An app for two. Your Spots live on each other\'s screens, plus touches, letters and the daily question.',
+    codeLabel: 'Invite code',
+    note: 'Tap a button: the code is copied, and SPOT will offer to connect by itself',
+    rustore: 'Get it on RuStore',
+    play: 'Get it on Google Play',
+    soon: 'SPOT is coming soon to RuStore and Google Play',
+    copy: 'Already have SPOT? Copy the code',
+    copyOnly: 'Copy the code',
+    copied: 'Code copied. Open SPOT and tap “Connect”',
+    how: 'How it works',
+    step1: 'Install SPOT',
+    step2: 'Sign in with your email',
+    step3: 'Tap “Connect”',
+    foot: 'No ads. Distance and stats are on only if you want them.',
+    noCode: 'There is no code in this link. Ask your partner to send the invite again'
+  };
+  var ru = { copyOnly: 'Скопировать код', copied: 'Код скопирован. Откройте SPOT и нажмите «Соединиться»', noCode: 'В ссылке нет кода. Попросите партнёра отправить приглашение ещё раз' };
+  var isRu = /^ru\b/i.test(navigator.language || '');
+  var text = isRu ? ru : en;
+  if (!isRu) {
+    document.documentElement.lang = 'en';
+    document.title = 'Invite to SPOT';
+    document.querySelectorAll('[data-text]').forEach(function (node) {
+      var value = en[node.getAttribute('data-text')];
+      if (value) node.textContent = value;
+    });
+  }
+  var match = /^#?(\d{6})$/.exec(location.hash);
+  var code = match ? match[1] : null;
+  var note = document.getElementById('note');
+  document.getElementById('code').textContent = code ? code.slice(0, 3) + ' ' + code.slice(3) : '—';
+  if (!code) note.textContent = text.noCode;
+
+  function copy() {
+    if (!code) return;
+    var value = 'SPOT ' + code;
+    var done = function () { note.textContent = text.copied; };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(value).then(done, fallback);
+    } else {
+      fallback();
+    }
+    function fallback() {
+      var area = document.createElement('textarea');
+      area.value = value;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try { if (document.execCommand('copy')) done(); } catch (e) {}
+      document.body.removeChild(area);
+    }
+  }
+  var stores = 0;
+  ['rustore', 'play'].forEach(function (id) {
+    var link = document.getElementById(id);
+    if (!link.getAttribute('href')) { link.hidden = true; return; }
+    stores++;
+    // Копируем по нажатию: без него браузер не даёт писать в буфер.
+    link.addEventListener('click', copy);
+  });
+  if (!stores) {
+    document.getElementById('soon').hidden = false;
+    // Без магазинов главное действие — скопировать код.
+    document.getElementById('copy').className = 'button';
+    document.getElementById('copy').textContent = text.copyOnly;
+  }
+  document.getElementById('copy').addEventListener('click', copy);
+})();
+  </script>
+</body>
+</html>
